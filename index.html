@@ -484,6 +484,46 @@ background-repeat: no-repeat;
   min-height: 24px;
 
 }
+
+/* ===== FULL SCREEN BACKGROUND ===== */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: #06152f;
+}
+
+/* Ảnh nền phủ toàn bộ màn hình */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      rgba(3, 13, 35, 0.18),
+      rgba(3, 13, 35, 0.18)
+    ),
+    url("./city-background.png");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Không dùng ảnh nền riêng cho khu vực tòa nhà nữa */
+.buildings {
+  background: transparent !important;
+}
 </style>
 </head>
 <body>
