@@ -18,7 +18,7 @@ h1{margin:0;color:var(--gold);letter-spacing:2px}.sub{color:#c8d0dc;margin:8px 0
 (() => {
 const URL="https://comtbtlbxbyowkrgeknl.supabase.co";
 const KEY="sb_publishable_RhLqot2DOSVmNG7SjnDsrg_avkUYEhw";
-const token=new URLSearchParams(location.hash.slice(1)).get("key");
+const token="THHUY39Pass: m!omachiratcayvakhongsonong@_1212";
 const $=id=>document.getElementById(id), btns=["start","pause","reset"].map($);
 function msg(t,bad=false){$("message").textContent=t;$("message").style.color=bad?"#ff9b9b":"#d9e1ea"}
 async function refresh(){try{const r=await fetch(URL+"/rest/v1/game_state?id=eq.1&select=total_taps,target_taps,status",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});if(!r.ok)throw Error("Không đọc được game_state ("+r.status+")");const a=await r.json();if(!a.length)throw Error("Không tìm thấy game_state id=1");$("score").textContent=Number(a[0].total_taps).toLocaleString("vi-VN")+" / "+Number(a[0].target_taps).toLocaleString("vi-VN");$("status").textContent=String(a[0].status).toUpperCase()}catch(e){msg(e.message,true)}}
