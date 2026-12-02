@@ -475,6 +475,8 @@ h1 {
 <strong>FORWARD, TOGETHER</strong>
 <span>CHUBB ASSURANCE</span>
 </div>
+<audio id="startMusic" src="./start.mp3" preload="auto"></audio>
+<audio id="victoryMusic" src="./victory.mp3" preload="auto"></audio>
 <script>
 
 /* THAY HAI GIA TRI BEN DUOI BANG THONG TIN SUPABASE */
@@ -505,6 +507,11 @@ let currentTotal = 0;
 let targetTotal = 750;
 
 let gameStatus = "waiting";
+  
+const startMusic = document.getElementById("startMusic");
+const victoryMusic = document.getElementById("victoryMusic");
+let previousStatus = "waiting";
+let victoryPlayed = false;
 
 let lastTapTime = 0;
 
@@ -562,22 +569,70 @@ function render(data) {
 
     document.getElementById("message").textContent = "JOURNEY COMPLETE!";
 
-  } else {
+} else {
+  document.getElementById("finish").style.display = "none";
 
-    document.getElementById("finish").style.display = "none";
+  document.getElementById("tap").disabled = gameStatus !== "running";
 
-    document.getElementById("tap").disabled = gameStatus !== "running";
+  document.getElementById("message").textContent =
+    gameStatus === "running" ? "Keep powering the journey!" :
+    gameStatus === "paused" ? "The game is paused." :
+    "Waiting for the host to start.";
+}
+// ===== MUSIC CONTROL - LED SCREEN ONLY =====
 
-    document.getElementById("message").textContent =
+if (!isPlayer) {
 
-      gameStatus === "running" ? "Keep powering the journey!" :
+  // Khi đoàn tàu đến đích
+  if (done) {
 
-      gameStatus === "paused" ? "The game is paused." :
+    startMusic.pause();
+    startMusic.currentTime = 0;
 
-      "Waiting for the host to start.";
+    if (!victoryPlayed) {
+      victoryPlayed = true;
+      victoryMusic.currentTime = 0;
+
+      victoryMusic.play().catch(error => {
+        console.log("Victory music needs user interaction:", error);
+      });
+    }
 
   }
 
+  // Khi MC bắt đầu trò chơi
+  else if (gameStatus === "running") {
+
+    if (previousStatus !== "running") {
+      victoryMusic.pause();
+      victoryMusic.currentTime = 0;
+
+      startMusic.play().catch(error => {
+        console.log("Start music needs user interaction:", error);
+      });
+    }
+
+  }
+
+  // Khi trò chơi tạm dừng hoặc chờ bắt đầu
+  else {
+
+    startMusic.pause();
+
+    if (gameStatus === "waiting") {
+      startMusic.currentTime = 0;
+
+      victoryMusic.pause();
+      victoryMusic.currentTime = 0;
+
+      victoryPlayed = false;
+    }
+
+  }
+
+}
+
+previousStatus = gameStatus;
 }
 
 async function loadGame() {
@@ -593,20 +648,15 @@ async function loadGame() {
     .single();
 
   if (error) {
+  document.getElementById("status").textContent =
+    "DATABASE CONNECTION ERROR";
 
-    document.getElementById("status").textContent =
+  document.getElementById("message").textContent =
+    "Please check the Supabase connection.";
 
-      "DATABASE CONNECTION ERROR";
-
-    document.getElementById("message").textContent =
-
-      "Please check the Supabase connection.";
-
-    console.error(error);
-
-    return;
-
-  }
+  console.error(error);
+  return;
+}
 
   render(data);
 
