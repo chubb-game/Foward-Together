@@ -201,10 +201,14 @@ h1 {
 
   gap: 2%;
 
+background-image: url("./city-background.png");
+background-size: cover;
+background-position: center bottom;
+background-repeat: no-repeat;
 }
 
 .building {
-
+  display: none;
   width: 9%;
 
   border: 2px solid #b99452;
@@ -246,23 +250,68 @@ h1 {
 }
 
 .train {
+    position: absolute;
+    bottom: 35px;
+    left: 2%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transform: translateX(0);
+    transition: left 1s ease;
+    filter: drop-shadow(0 0 12px #00eaff);
+    white-space: nowrap;
+    z-index: 5;
+}
 
-  position: absolute;
+.train-car {
+    position: relative;
+    width: 68px;
+    height: 42px;
+    border: 3px solid #00eaff;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #f5ffff 0%, #16c9e8 30%, #087da8 100%);
+    box-shadow: 0 0 12px #00eaff;
+}
 
-  bottom: 35px;
+.train-car::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    right: 8px;
+    height: 13px;
+    border: 2px solid #d9ffff;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        #063b61 0px,
+        #063b61 12px,
+        #00eaff 13px,
+        #00eaff 16px
+    );
+}
 
-  left: 2%;
+.train-car::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 12px;
+    width: 13px;
+    height: 13px;
+    border: 3px solid #d9ffff;
+    border-radius: 50%;
+    background: #071426;
+    box-shadow: 38px 0 0 -3px #071426,
+                38px 0 0 0 #d9ffff;
+}
 
-  font-size: clamp(48px, 8vw, 100px);
-
-  transform: translateX(0);
-
-  transition: left 1s ease;
-
-  filter: drop-shadow(0 0 12px #f5d58c);
-
-  white-space: nowrap;
-
+.train-car.head {
+    width: 82px;
+    border-radius: 15px 28px 28px 15px;
+    background:
+        radial-gradient(circle at 88% 48%, #ffd76a 0 5px, transparent 6px),
+        linear-gradient(180deg, #ffffff 0%, #22d8f0 35%, #087da8 100%);
+    box-shadow: 0 0 18px #00eaff;
 }
 
 .station {
@@ -458,7 +507,11 @@ h1 {
 <div class="building"></div>
 </div>
 <div class="rail"></div>
-<div class="train" id="train">🚄</div>
+<div class="train" id="train">
+    <div class="train-car"></div>
+    <div class="train-car"></div>
+    <div class="train-car head"></div>
+</div>
 <div class="station">DESTINATION</div>
 </div>
 <div id="status">THE JOURNEY IS WAITING TO BEGIN</div>
