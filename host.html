@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALL ABOARD – Host Control</title>
+<style>
+:root{color-scheme:dark;--navy:#071426;--gold:#D8B66C;--ivory:#F5F0E5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;font-family:Arial;background:radial-gradient(circle at top,#183252,var(--navy) 65%);color:var(--ivory)}
+main{width:min(540px,100%);padding:28px;border:1px solid #8f7545;border-radius:22px;background:#0b1d33;box-shadow:0 20px 60px #0008}
+h1{margin:0;color:var(--gold);letter-spacing:2px}.sub{color:#c8d0dc;margin:8px 0 25px}.score{font-size:52px;font-weight:800;margin:16px 0 4px}.status{color:var(--gold);font-weight:700;letter-spacing:2px}
+.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}button{border:0;border-radius:12px;padding:17px 8px;color:white;font-size:16px;font-weight:800;cursor:pointer}button:disabled{opacity:.45}#start{background:#167a4a}#pause{background:#a66c16}#reset{background:#a83232}#message{min-height:44px;margin-top:20px;line-height:1.5}.note{font-size:12px;color:#9eacbd;line-height:1.5;margin-top:18px}
+@media(max-width:420px){.buttons{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>ALL ABOARD</h1><div class="sub">HOST CONTROL · CHUBB ASSURANCE</div>
+<div class="score" id="score">— / —</div><div class="status" id="status">CONNECTING…</div>
+<div class="buttons"><button id="start">▶ START</button><button id="pause">Ⅱ PAUSE</button><button id="reset">↻ RESET</button></div>
+<div id="message">Đang kết nối với Supabase…</div>
+<div class="note">Giữ kín đường dẫn Host. Bất kỳ ai có đường dẫn đầy đủ đều có thể điều khiển game. RESET sẽ đưa điểm về 0.</div>
+</main><script>
+(() => {
+const URL="https://comtbtlbxbyowkrgeknl.supabase.co";
+const KEY="sb_publishable_RhLqot2DOSVmNG7SjnDsrg_avkUYEhw";
+const token=new URLSearchParams(location.hash.slice(1)).get("key");
+const $=id=>document.getElementById(id), btns=["start","pause","reset"].map($);
+function msg(t,bad=false){$("message").textContent=t;$("message").style.color=bad?"#ff9b9b":"#d9e1ea"}
+async function refresh(){try{const r=await fetch(URL+"/rest/v1/game_state?id=eq.1&select=total_taps,target_taps,status",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});if(!r.ok)throw Error("Không đọc được game_state ("+r.status+")");const a=await r.json();if(!a.length)throw Error("Không tìm thấy game_state id=1");$("score").textContent=Number(a[0].total_taps).toLocaleString("vi-VN")+" / "+Number(a[0].target_taps).toLocaleString("vi-VN");$("status").textContent=String(a[0].status).toUpperCase()}catch(e){msg(e.message,true)}}
+async function act(action){if(!token){msg("Thiếu mã truy cập trong đường dẫn Host.",true);return}if(action==="reset"&&!confirm("RESET sẽ đưa điểm về 0. Bạn chắc chắn chứ?"))return;btns.forEach(b=>b.disabled=true);msg("Đang gửi lệnh "+action.toUpperCase()+"…");try{const r=await fetch(URL+"/functions/v1/game-control",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json","x-host-token":token},body:JSON.stringify({action})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Lệnh thất bại ("+r.status+")");msg("Đã thực hiện "+action.toUpperCase()+" thành công.");await refresh()}catch(e){msg(e.message+" · Kiểm tra Edge Function và mã truy cập.",true)}finally{btns.forEach(b=>b.disabled=!token)}}
+$("start").onclick=()=>act("start");$("pause").onclick=()=>act("pause");$("reset").onclick=()=>act("reset");
+btns.forEach(b=>b.disabled=!token);if(!token)msg("Link chưa có mã truy cập. Hãy dùng đường dẫn Host đầy đủ.",true);refresh();setInterval(refresh,3000);
+})();
+</script></body></html>
