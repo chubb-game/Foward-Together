@@ -477,6 +477,9 @@ h1 {
 </div>
 <audio id="startMusic" src="./start.mp3" preload="auto"></audio>
 <audio id="victoryMusic" src="./victory.mp3" preload="auto"></audio>
+<button id="enableSound" style="position:fixed;top:20px;right:20px;z-index:9999;background:#D8B66C;color:#071426;border:0;border-radius:12px;padding:14px 20px;font-weight:bold;cursor:pointer;">
+🔊 BẬT ÂM THANH
+</button>
 <script>
 
 /* THAY HAI GIA TRI BEN DUOI BANG THONG TIN SUPABASE */
@@ -510,6 +513,23 @@ let gameStatus = "waiting";
   
 const startMusic = document.getElementById("startMusic");
 const victoryMusic = document.getElementById("victoryMusic");
+const enableSound = document.getElementById("enableSound");
+
+enableSound.addEventListener("click", async () => {
+  try {
+    startMusic.volume = 0.7;
+    victoryMusic.volume = 0.8;
+
+    await startMusic.play();
+    startMusic.pause();
+    startMusic.currentTime = 0;
+
+    enableSound.textContent = "✓ ÂM THANH ĐÃ BẬT";
+    enableSound.disabled = true;
+  } catch (error) {
+    alert("Không thể phát nhạc. Hãy kiểm tra file âm thanh.");
+  }
+});
 let previousStatus = "waiting";
 let victoryPlayed = false;
 
