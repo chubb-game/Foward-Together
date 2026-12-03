@@ -532,7 +532,7 @@ body::before {
 <div class="score">
 <div class="brand">POWER THE JOURNEY</div>
 <div id="counter">0</div>
-<div id="target">/ 10 TAPS</div>
+<div id="target">/ 800 TAPS</div>
 <div class="progress-wrap"><div id="progress"></div></div>
 <div id="percent">0% POWERED</div>
 </div>
@@ -597,7 +597,7 @@ if (isPlayer) {
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentTotal = 0;
 
-let targetTotal = 10;
+let targetTotal = 800;
 
 let gameStatus = "waiting";
   
@@ -712,7 +712,7 @@ function render(data) {
 
   currentTotal = Number(data.total_taps || 0);
 
-  targetTotal = Number(data.target_taps || 10);
+  targetTotal = Number(data.target_taps || 800);
 
   gameStatus = data.status || "waiting";
 
