@@ -610,9 +610,7 @@ enableSound.addEventListener("click", async () => {
     startMusic.volume = 0.7;
     victoryMusic.volume = 0.8;
 
-    await startMusic.play();
-    startMusic.pause();
-    startMusic.currentTime = 0;
+    await startMusic.play();  
 
     enableSound.textContent = "✓ ÂM THANH ĐÃ BẬT";
     enableSound.disabled = true;
